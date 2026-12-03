@@ -10,8 +10,8 @@ android {
 
     defaultConfig {
         applicationId = "com.utxicotepec.proyecto_integrador_android_studio"
-        minSdk = 30
-        targetSdk = 37
+        minSdk = 23
+        targetSdk = 34
         versionCode = 1
         versionName = "1.0"
 
