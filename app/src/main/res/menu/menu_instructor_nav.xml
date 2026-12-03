@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inst_inicio"
+        android:icon="@drawable/ic_home"
+        android:title="Inicio" />
+    <item
+        android:id="@+id/nav_inst_contenido"
+        android:icon="@drawable/ic_video_library"
+        android:title="Contenido" />
+    <item
+        android:id="@+id/nav_inst_notificaciones"
+        android:icon="@drawable/ic_notifications"
+        android:title="Notificaciones" />
+    <item
+        android:id="@+id/nav_inst_perfil"
+        android:icon="@drawable/ic_person"
+        android:title="Perfil" />
+</menu>

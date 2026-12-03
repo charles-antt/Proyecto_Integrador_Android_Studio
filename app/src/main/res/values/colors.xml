@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="navy_primary">#1E3A8A</color>
+    <color name="turquoise_accent">#26D0B8</color>
+    <color name="card_gray_bg">#EBEEF5</color>
+    <color name="text_dark">#2D3748</color>
+    <color name="text_muted">#718096</color>
+    <color name="divider_gray">#4A5568</color>
+
+    <!-- Colores del Gráfico de Dona -->
+    <color name="chart_blue">#1570EF</color>
+    <color name="chart_cyan">#1EC7C3</color>
+    <color name="chart_purple">#6941C6</color>
+    <color name="chart_navy">#182C5C</color>
+
+    <!-- Colores de Estados -->
+    <color name="status_finished_blue">#2563EB</color>
+    <color name="status_in_progress_blue">#93C5FD</color>
 </resources>
