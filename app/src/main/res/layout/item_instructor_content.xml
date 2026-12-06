@@ -2,84 +2,793 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rootLayout"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:paddingVertical="8dp">
+    android:layout_height="match_parent"
+    android:background="@color/white">
 
-    <!-- Miniatura redondeada -->
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/ivContentThumb"
-        android:layout_width="86dp"
-        android:layout_height="56dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/sample_tejido"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:shapeAppearanceOverlay="@style/RoundedImage8dp" />
-
-    <!-- Título del contenido -->
-    <TextView
-        android:id="@+id/tvContentTitle"
-        android:layout_width="0dp"
+    <!-- 1. BARRA SUPERIOR (Header) -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="4dp"
-        android:ellipsize="end"
-        android:maxLines="2"
-        android:text="Tejido ancestral 1"
-        android:textColor="@color/text_dark"
-        android:textSize="11sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/tvContentType"
-        app:layout_constraintStart_toEndOf="@id/ivContentThumb"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:background="@color/white"
+        android:minHeight="64dp"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="8dp"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <!-- Badge Tipo -->
-    <TextView
-        android:id="@+id/tvContentType"
-        android:layout_width="64dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="6dp"
-        android:background="@drawable/bg_badge_rounded"
-        android:gravity="center"
-        android:paddingVertical="3dp"
-        android:text="Artesanías"
-        android:textColor="@color/white"
-        android:textSize="9sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/tvContentDate"
-        app:layout_constraintTop_toTopOf="parent" />
+        <ImageView
+            android:id="@+id/ivLogo"
+            android:layout_width="115dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/brand_name"
+            android:scaleType="fitStart"
+            android:src="@drawable/logo_inspirat"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- Fecha de inicio -->
-    <TextView
-        android:id="@+id/tvContentDate"
-        android:layout_width="66dp"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="6dp"
-        android:gravity="center"
-        android:text="12 Jun 2025"
-        android:textColor="@color/text_muted"
-        android:textSize="9sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/tvContentStatus"
-        app:layout_constraintTop_toTopOf="parent" />
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/ivTopAvatar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="@string/cd_user_avatar"
+            android:scaleType="centerCrop"
+            android:src="@drawable/avatar_sample"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/CircleImageStyle" />
 
-    <!-- Badge Estado -->
-    <TextView
-        android:id="@+id/tvContentStatus"
-        android:layout_width="58dp"
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Línea divisoria gris sutil -->
+    <View
+        android:id="@+id/dividerTop"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E5E7EB"
+        app:layout_constraintTop_toBottomOf="@id/topBar" />
+
+    <!-- Patrón geométrico decorativo esquina inferior derecha -->
+    <ImageView
+        android:id="@+id/ivCornerPattern"
+        android:layout_width="170dp"
+        android:layout_height="170dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitEnd"
+        android:src="@drawable/bg_pattern_corner"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- 2. CONTENIDO DESPLAZABLE -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottomNavigation"
+        app:layout_constraintTop_toBottomOf="@id/dividerTop">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="18dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="18dp">
+
+            <!-- Saludo y subtítulo -->
+            <TextView
+                android:id="@+id/tvWelcomeTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/instructor_welcome_title"
+                android:textColor="@color/text_dark"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvWelcomeSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/instructor_welcome_subtitle"
+                android:textColor="@color/text_dark"
+                android:textSize="13sp" />
+
+            <!-- Fila 1 de tarjetas métricas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Tarjeta 1: Cursos publicados -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPublishedCourses"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/card_gray_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="94dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
+
+                        <ImageView
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:importantForAccessibility="no"
+                            android:padding="13dp"
+                            android:src="@drawable/ic_book" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:lineSpacingMultiplier="1.05"
+                                android:text="@string/stat_published_courses"
+                                android:textColor="@color/text_dark"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvPublishedCoursesCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:includeFontPadding="false"
+                                android:text="@string/stat_default_zero"
+                                android:textColor="@color/text_dark"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Tarjeta 2: Estudiantes -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardStudents"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/card_gray_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="94dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
+
+                        <ImageView
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:importantForAccessibility="no"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_students" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/stat_students"
+                                android:textColor="@color/text_dark"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvStudentsCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:includeFontPadding="false"
+                                android:text="@string/stat_default_zero"
+                                android:textColor="@color/text_dark"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Fila 2 de tarjetas métricas -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
+
+                <!-- Tarjeta 3: Estudiantes certificados -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardCertifiedStudents"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/card_gray_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="94dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
+
+                        <ImageView
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:importantForAccessibility="no"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_certificate" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:lineSpacingMultiplier="1.05"
+                                android:text="@string/stat_certified_students"
+                                android:textColor="@color/text_dark"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvCertifiedStudentsCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:includeFontPadding="false"
+                                android:text="@string/stat_default_zero"
+                                android:textColor="@color/text_dark"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Tarjeta 4: Horas de aprendizaje -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardLearningHours"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="@color/card_gray_bg"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
+                        android:minHeight="94dp"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
+
+                        <ImageView
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_circle_navy"
+                            android:importantForAccessibility="no"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_clock" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:lineSpacingMultiplier="1.05"
+                                android:text="@string/stat_learning_hours"
+                                android:textColor="@color/text_dark"
+                                android:textSize="11.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvLearningHoursCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:includeFontPadding="false"
+                                android:text="@string/stat_default_zero"
+                                android:textColor="@color/text_dark"
+                                android:textSize="32sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- Tarjeta Gráfico de Dona: Rendimiento por tipo de contenido -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPerformanceChart"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/card_gray_bg"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:baselineAligned="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="12dp">
+
+                    <com.utxicotepec.proyecto_integrador_android_studio.DonutChartView
+                        android:id="@+id/donutChart"
+                        android:layout_width="112dp"
+                        android:layout_height="112dp" />
+
+                    <!-- Leyenda del gráfico -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:drawablePadding="5dp"
+                            android:lineSpacingMultiplier="1.05"
+                            android:text="@string/chart_legend_courses"
+                            android:textColor="@color/text_dark"
+                            android:textSize="9.5sp"
+                            app:drawableStartCompat="@drawable/dot_chart_legend"
+                            app:drawableTint="@color/chart_blue"
+                            tools:ignore="SmallSp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:drawablePadding="5dp"
+                            android:lineSpacingMultiplier="1.05"
+                            android:text="@string/chart_legend_video_views"
+                            android:textColor="@color/text_dark"
+                            android:textSize="9.5sp"
+                            app:drawableStartCompat="@drawable/dot_chart_legend"
+                            app:drawableTint="@color/chart_cyan"
+                            tools:ignore="SmallSp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="4dp"
+                            android:drawablePadding="5dp"
+                            android:lineSpacingMultiplier="1.05"
+                            android:text="@string/chart_legend_live_streams"
+                            android:textColor="@color/text_dark"
+                            android:textSize="9.5sp"
+                            app:drawableStartCompat="@drawable/dot_chart_legend"
+                            app:drawableTint="@color/chart_purple"
+                            tools:ignore="SmallSp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="5dp"
+                            android:lineSpacingMultiplier="1.05"
+                            android:text="@string/chart_legend_other"
+                            android:textColor="@color/text_dark"
+                            android:textSize="9.5sp"
+                            app:drawableStartCompat="@drawable/dot_chart_legend"
+                            app:drawableTint="@color/chart_navy"
+                            tools:ignore="SmallSp" />
+                    </LinearLayout>
+
+                    <!-- Título del gráfico -->
+                    <TextView
+                        android:id="@+id/tvChartTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingMultiplier="1.1"
+                        android:text="@string/chart_title_performance"
+                        android:textColor="@color/text_dark"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sección: Mi contenido -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp">
+
+                <TextView
+                    android:id="@+id/tvMyContentTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_content_title"
+                    android:textColor="@color/text_dark"
+                    android:textSize="19sp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/tvHeaderType"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@+id/tvHeaderType"
+                    android:layout_width="64dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:gravity="center"
+                    android:text="@string/col_type"
+                    android:textColor="@color/text_dark"
+                    android:textSize="11sp"
+                    app:layout_constraintBottom_toBottomOf="@id/tvMyContentTitle"
+                    app:layout_constraintEnd_toStartOf="@id/tvHeaderDate" />
+
+                <TextView
+                    android:id="@+id/tvHeaderDate"
+                    android:layout_width="68dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:gravity="center"
+                    android:text="@string/col_start_date"
+                    android:textColor="@color/text_dark"
+                    android:textSize="10.5sp"
+                    app:layout_constraintBottom_toBottomOf="@id/tvMyContentTitle"
+                    app:layout_constraintEnd_toStartOf="@id/tvHeaderStatus"
+                    tools:ignore="SmallSp" />
+
+                <TextView
+                    android:id="@+id/tvHeaderStatus"
+                    android:layout_width="58dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/col_status"
+                    android:textColor="@color/text_dark"
+                    android:textSize="11sp"
+                    app:layout_constraintBottom_toBottomOf="@id/tvMyContentTitle"
+                    app:layout_constraintEnd_toEndOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <View
+                android:id="@+id/dividerMyContent"
+                android:layout_width="match_parent"
+                android:layout_height="1.5dp"
+                android:layout_marginTop="4dp"
+                android:background="@color/divider_gray" />
+
+            <!-- Lista de contenidos -->
+            <LinearLayout
+                android:id="@+id/llContentList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="vertical">
+
+                <!-- Fila 1: Tejido ancestral 1 -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemContent1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivContentThumb1"
+                        android:layout_width="86dp"
+                        android:layout_height="56dp"
+                        android:contentDescription="@string/sample_course_1"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/sample_tejido"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:shapeAppearanceOverlay="@style/RoundedImage8dp" />
+
+                    <TextView
+                        android:id="@+id/tvContentTitle1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/sample_course_1"
+                        android:textColor="@color/text_dark"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentType1"
+                        app:layout_constraintStart_toEndOf="@id/ivContentThumb1"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvContentType1"
+                        android:layout_width="64dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:gravity="center"
+                        android:paddingVertical="3dp"
+                        android:text="@string/category_crafts"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentDate1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+
+                    <TextView
+                        android:id="@+id/tvContentDate1"
+                        android:layout_width="68dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:text="@string/sample_date_1"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentStatus1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+
+                    <TextView
+                        android:id="@+id/tvContentStatus1"
+                        android:layout_width="58dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:backgroundTint="@color/status_finished_blue"
+                        android:gravity="center"
+                        android:paddingVertical="3dp"
+                        android:text="@string/status_finished"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Fila 2: Bordado a mano 2 -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemContent2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivContentThumb2"
+                        android:layout_width="86dp"
+                        android:layout_height="56dp"
+                        android:contentDescription="@string/sample_course_2"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/sample_bordado"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:shapeAppearanceOverlay="@style/RoundedImage8dp" />
+
+                    <TextView
+                        android:id="@+id/tvContentTitle2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/sample_course_2"
+                        android:textColor="@color/text_dark"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentType2"
+                        app:layout_constraintStart_toEndOf="@id/ivContentThumb2"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvContentType2"
+                        android:layout_width="64dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:gravity="center"
+                        android:paddingVertical="3dp"
+                        android:text="@string/category_crafts"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentDate2"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+
+                    <TextView
+                        android:id="@+id/tvContentDate2"
+                        android:layout_width="68dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:text="@string/sample_date_2"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentStatus2"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+
+                    <TextView
+                        android:id="@+id/tvContentStatus2"
+                        android:layout_width="58dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:backgroundTint="@color/status_in_progress_blue"
+                        android:gravity="center"
+                        android:paddingVertical="3dp"
+                        android:text="@string/status_in_progress"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Fila 3: Cocina Prehispánica 1 -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/itemContent3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="8dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/ivContentThumb3"
+                        android:layout_width="86dp"
+                        android:layout_height="56dp"
+                        android:contentDescription="@string/sample_course_3"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/sample_cocina"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:shapeAppearanceOverlay="@style/RoundedImage8dp" />
+
+                    <TextView
+                        android:id="@+id/tvContentTitle3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:text="@string/sample_course_3"
+                        android:textColor="@color/text_dark"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentType3"
+                        app:layout_constraintStart_toEndOf="@id/ivContentThumb3"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvContentType3"
+                        android:layout_width="64dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:gravity="center"
+                        android:paddingVertical="3dp"
+                        android:text="@string/category_cooking"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentDate3"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+
+                    <TextView
+                        android:id="@+id/tvContentDate3"
+                        android:layout_width="68dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:gravity="center"
+                        android:text="@string/sample_date_3"
+                        android:textColor="@color/text_muted"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/tvContentStatus3"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+
+                    <TextView
+                        android:id="@+id/tvContentStatus3"
+                        android:layout_width="58dp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_rounded"
+                        android:backgroundTint="@color/status_finished_blue"
+                        android:gravity="center"
+                        android:paddingVertical="3dp"
+                        android:text="@string/status_finished"
+                        android:textColor="@color/white"
+                        android:textSize="9sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:ignore="SmallSp" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 3. BARRA DE NAVEGACIÓN INFERIOR -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_badge_rounded"
-        android:backgroundTint="@color/status_finished_blue"
-        android:gravity="center"
-        android:paddingVertical="3dp"
-        android:text="Finalizado"
-        android:textColor="@color/white"
-        android:textSize="9sp"
+        android:background="@color/navy_primary"
+        android:minHeight="68dp"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/bottom_nav_item_color"
+        app:itemRippleColor="#33FFFFFF"
+        app:itemTextColor="@color/bottom_nav_item_color"
+        app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:menu="@menu/bottom_nav_menu" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

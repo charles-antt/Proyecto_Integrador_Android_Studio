@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="86dp"
+    android:height="56dp"
+    android:viewportWidth="86"
+    android:viewportHeight="56">
+    <path
+        android:fillColor="#D9C5B2"
+        android:pathData="M0,0 H86 V56 H0 Z" />
+    <path
+        android:fillColor="#B08968"
+        android:pathData="M0,38 H86 V56 H0 Z" />
+    <!-- Wooden loom frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M16,6 L10,50 M70,6 L76,50 M12,14 H74 M8,36 H78"
+        android:strokeWidth="2.5"
+        android:strokeColor="#5C3A21"
+        android:strokeLineCap="round" />
+    <!-- Woven threads -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M24,14 L20,36 M32,14 L30,36 M40,14 L40,36 M48,14 L50,36 M56,14 L58,36 M64,14 L66,36"
+        android:strokeWidth="1.2"
+        android:strokeColor="#FFFFFF" />
+    <!-- Colorful woven band -->
+    <path
+        android:fillColor="#9E2A2B"
+        android:pathData="M21,24 H65 V30 H21 Z" />
+    <path
+        android:fillColor="#E09F3E"
+        android:pathData="M21,27 H65 V28.5 H21 Z" />
+</vector>
