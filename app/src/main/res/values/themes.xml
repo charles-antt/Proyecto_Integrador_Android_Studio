@@ -3,7 +3,19 @@
     <style name="Base.Theme.Proyecto_Integrador_Android_Studio" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">#1D4E9E</item>
+        <item name="colorPrimaryVariant">#163C7A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#32D2C0</item>
+        <item name="android:statusBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#1D4E9E</item>
     </style>
 
     <style name="Theme.Proyecto_Integrador_Android_Studio" parent="Base.Theme.Proyecto_Integrador_Android_Studio" />
+
+    <style name="CircleImageStyle">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
 </resources>
