@@ -24,12 +24,7 @@ class DonutChartView @JvmOverloads constructor(
     defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    private var slices: List<DonutSlice> = listOf(
-        DonutSlice(36f, ContextCompat.getColor(context, R.color.chart_blue)),
-        DonutSlice(31f, ContextCompat.getColor(context, R.color.chart_cyan)),
-        DonutSlice(26f, ContextCompat.getColor(context, R.color.chart_purple)),
-        DonutSlice(7f, ContextCompat.getColor(context, R.color.chart_navy))
-    )
+    private var slices: List<DonutSlice> = emptyList()
 
     private val arcPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -48,6 +43,23 @@ class DonutChartView @JvmOverloads constructor(
     }
 
     private val arcRect = RectF()
+
+    init {
+        val blue = runCatching { ContextCompat.getColor(context, R.color.chart_blue) }.getOrDefault(Color.parseColor("#1570EF"))
+        val cyan = runCatching { ContextCompat.getColor(context, R.color.chart_cyan) }.getOrDefault(Color.parseColor("#1EC7C3"))
+        val purple = runCatching { ContextCompat.getColor(context, R.color.chart_purple) }.getOrDefault(Color.parseColor("#6941C6"))
+        val navy = runCatching { ContextCompat.getColor(context, R.color.chart_navy) }.getOrDefault(Color.parseColor("#182C5C"))
+
+        slices = listOf(
+            DonutSlice(36f, blue),
+            DonutSlice(31f, cyan),
+            DonutSlice(26f, purple),
+            DonutSlice(7f, navy)
+        )
+
+        val separatorColor = runCatching { ContextCompat.getColor(context, R.color.card_gray_bg) }.getOrDefault(Color.parseColor("#EBEEF5"))
+        separatorPaint.color = separatorColor
+    }
 
     fun setSlices(newSlices: List<DonutSlice>) {
         slices = newSlices
