@@ -38,7 +38,7 @@ Aplicación móvil desarrollada en **Android Studio** dedicada al aprendizaje y 
 
 | Integrante / Matrícula | Actividades / Aportes realizados |
 | :--- | :--- |
-| Carlos Eduardo Antonio Alvarez - 250850 | |
+| Carlos Eduardo Antonio Alvarez - 250850 | Realizo las pantallas de Inicio Instructor y perfil del instructor |
 | Jesús Yahir Calderón López - 250802 | Realizo la pantalla de Perfil del Aprendiente |
 | Bertha Hernández Aranda - 251113 |Realizo la pantalla de Inicio de Aprendiente |
 | Alma Ariadne Maldonado Eslava - 251028 | Realizo la pantalla de Iniciar Sesión y Registrarse |
