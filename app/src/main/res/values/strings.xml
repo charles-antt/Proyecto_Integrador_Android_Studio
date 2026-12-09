@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">InspiraT</string>
+    <string name="app_name">Inspira-T</string>
 
     <string name="label_email">Correo electronico</string>
     <string name="hint_email">Ingresa tu correo electrónico</string>
