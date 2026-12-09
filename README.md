@@ -1,0 +1,59 @@
+# Inspira-T
+
+Aplicación móvil desarrollada en **Android Studio** dedicada al aprendizaje y difusión de saberes ancestrales y culturales a través de **cursos en línea** y **transmisiones en vivo**.
+
+## Descripción del Proyecto
+
+**Inspira-T** busca acercar el conocimiento tradicional y cultural a más personas mediante una experiencia móvil accesible e interactiva. Entre las temáticas principales que aborda la plataforma se encuentran:
+
+- **Lenguas indígenas**
+- **Medicina tradicional**
+- **Gastronomía ancestral**
+- **Otros saberes y expresiones culturales**
+
+## Características Principales
+
+- Catálogo de cursos en línea enfocados en saberes tradicionales y culturales.
+- Módulo o sección de transmisiones en vivo para sesiones interactivas y charlas culturales.
+- Navegación móvil diseñada en **Android Studio** para facilitar el acceso a los contenidos.
+
+## Tecnologías y Herramientas
+
+- **IDE:** Android Studio
+- **Plataforma:** Android
+
+*(Puedes actualizar esta sección con el lenguaje específico —como Kotlin o Java—, arquitectura y librerías utilizadas en el proyecto).*
+
+## Equipo de Desarrollo
+
+| Nombre Completo | Matrícula |
+| :--- | :--- |
+| Carlos Eduardo Antonio Álvarez | 250850 |
+| Jesús Yahir Calderón López | 250802 |
+| Bertha Hernández Aranda | 251113 |
+| Alma Ariadne Maldonado Eslava | 251028 |
+| Yair Sampayo Viveros | 250943 |
+
+## Tabla de Trabajo de los miembros de equipo
+
+| Integrante / Matrícula | Actividades / Aportes realizados |
+| :--- | :--- |
+| Carlos Eduardo Antonio Alvarez - 250850 | |
+| Jesús Yahir Calderón López - 250802 | |
+| Bertha Hernández Aranda - 251113 | |
+| Alma Ariadne Maldonado Eslava - 251028 | |
+| Yair Sampayo Viveros - 250943 | Realizo la pantalla de Landing Page|
+
+## Fecha de Entrega
+
+**09 de diciembre de 2026**
+
+## Instalación y Ejecución
+
+1. Clona este repositorio en tu equipo local:
+   ```bash
+   git clone <URL_DEL_REPOSITORIO>
+   ```
+2. Abre el proyecto en **Android Studio**.
+3. Espera a que Gradle sincronice las dependencias del proyecto.
+4. Conecta un dispositivo físico o inicia un emulador Android y ejecuta la aplicación (**Run**).
