@@ -251,18 +251,18 @@
         <!-- ======================================================= -->
         <!-- 3. CUADRÍCULA 2x2: APRENDE, COMPARTE, PRESERVA, +2,500  -->
         <!-- ======================================================= -->
-    <GridLayout
-        android:id="@+id/gridPilares"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:layout_marginHorizontal="16dp"
-        android:columnCount="2"
-        app:layout_constraintTop_toBottomOf="@id/scrollOferta">
+        <GridLayout
+            android:id="@+id/gridPilares"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:layout_marginHorizontal="16dp"
+            android:columnCount="2"
+            app:layout_constraintTop_toBottomOf="@id/scrollOferta">
 
 
 
-    <!-- Item 1: Aprende -->
+            <!-- Item 1: Aprende -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -411,11 +411,11 @@
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
-    </GridLayout>
+        </GridLayout>
 
 
 
-    <!-- ======================================================= -->
+        <!-- ======================================================= -->
         <!-- 4. TARJETAS DE MISIÓN Y VISIÓN                          -->
         <!-- ======================================================= -->
         <!-- Tarjeta Misión -->
