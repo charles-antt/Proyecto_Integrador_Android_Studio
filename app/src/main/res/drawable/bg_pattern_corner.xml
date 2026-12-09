@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:alpha="0.22"
+    android:viewportWidth="180"
+    android:viewportHeight="180">
+
+    <!-- Subtle geometric diamond pattern in bottom-right corner -->
+    <group
+        android:pivotX="140"
+        android:pivotY="140"
+        android:rotation="-38">
+
+        <!-- Diamond 1 (Teal) -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M95,70 H135 V110 H95 Z"
+            android:strokeWidth="3"
+            android:strokeColor="#32D2C0" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M103,78 H127 V102 H103 Z"
+            android:strokeWidth="2.5"
+            android:strokeColor="#32D2C0" />
+        <path
+            android:fillColor="#32D2C0"
+            android:pathData="M111,86 H119 V94 H111 Z" />
+
+        <!-- Diamond 2 (Blue/Periwinkle) -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M142,70 H182 V110 H142 Z"
+            android:strokeWidth="3"
+            android:strokeColor="#6488EA" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M150,78 H174 V102 H150 Z"
+            android:strokeWidth="2.5"
+            android:strokeColor="#6488EA" />
+        <path
+            android:fillColor="#6488EA"
+            android:pathData="M158,86 H166 V94 H158 Z" />
+
+        <!-- Diamond 3 (Purple) -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M95,117 H135 V157 H95 Z"
+            android:strokeWidth="3"
+            android:strokeColor="#8163F5" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M103,125 H127 V149 H103 Z"
+            android:strokeWidth="2.5"
+            android:strokeColor="#8163F5" />
+        <path
+            android:fillColor="#8163F5"
+            android:pathData="M111,133 H119 V141 H111 Z" />
+
+        <!-- Diamond 4 (Teal) -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M142,117 H182 V157 H142 Z"
+            android:strokeWidth="3"
+            android:strokeColor="#32D2C0" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M150,125 H174 V149 H150 Z"
+            android:strokeWidth="2.5"
+            android:strokeColor="#32D2C0" />
+
+        <!-- Top accent diamond -->
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M118,24 H158 V64 H118 Z"
+            android:strokeWidth="3"
+            android:strokeColor="#32D2C0" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M126,32 H150 V56 H126 Z"
+            android:strokeWidth="2.5"
+            android:strokeColor="#32D2C0" />
+    </group>
+</vector>
