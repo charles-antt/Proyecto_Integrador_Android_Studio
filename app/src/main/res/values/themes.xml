@@ -13,10 +13,6 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">8dp</item>
     </style>
-    <style name="RoundedImage8dp">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">8dp</item>
-    </style>
 
     <style name="CircleImage">
         <item name="cornerFamily">rounded</item>
