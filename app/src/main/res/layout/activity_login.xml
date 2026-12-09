@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_outer"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:clipChildren="false"
+    android:paddingBottom="36dp"
+    tools:context=".LoginActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="640dp"
+        android:paddingBottom="36dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- Tarjeta angosta, alta y centrada como en la referencia -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cardLoginContainer"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_main_container"
+            android:elevation="12dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingStart="30dp"
+            android:paddingEnd="30dp"
+            android:paddingTop="42dp"
+            android:paddingBottom="42dp"
+            app:layout_constraintWidth_percent="0.78"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintVertical_bias="0.5">
+
+            <!-- Patrón geométrico de Inspira-T: completo y detrás del contenido -->
+            <ImageView
+                android:id="@+id/ivGeometricOrnament"
+                android:layout_width="164dp"
+                android:layout_height="164dp"
+                android:alpha="0.52"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_inspirat_geometric"
+                android:translationX="26dp"
+                android:translationY="24dp"
+                android:elevation="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Símbolo de marca -->
+            <ImageView
+                android:id="@+id/ivBrandLogo"
+                android:layout_width="224dp"
+                android:layout_height="168dp"
+                android:contentDescription="@string/cd_brand_logo"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_inspirat_logo"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <!-- Correo -->
+            <TextView
+                android:id="@+id/lblLoginEmail"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/label_email"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/ivBrandLogo"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+            <EditText
+                android:id="@+id/etLoginEmail"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input_field"
+                android:drawableStart="@drawable/ic_email"
+                android:drawablePadding="10dp"
+                android:drawableTint="@color/text_primary"
+                android:hint="@string/hint_email"
+                android:inputType="textEmailAddress"
+                android:paddingStart="14dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_hint"
+                android:textSize="13sp"
+                app:layout_constraintTop_toBottomOf="@id/lblLoginEmail"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+            <!-- Contraseña -->
+            <TextView
+                android:id="@+id/lblLoginPassword"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:text="@string/label_password"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/etLoginEmail"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+            <FrameLayout
+                android:id="@+id/boxLoginPassword"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_input_field"
+                app:layout_constraintTop_toBottomOf="@id/lblLoginPassword"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <EditText
+                    android:id="@+id/etLoginPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:drawableStart="@drawable/ic_lock"
+                    android:drawablePadding="10dp"
+                    android:drawableTint="@color/text_primary"
+                    android:hint="@string/hint_password"
+                    android:inputType="textPassword"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="44dp"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_hint"
+                    android:textSize="13sp"
+        app:fontFamily="@font/poppins" />
+
+                <ImageButton
+                    android:id="@+id/btnToggleLoginPassword"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:layout_marginEnd="6dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_toggle_password"
+                    android:src="@drawable/ic_visibility"
+                    app:tint="@color/text_primary" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvForgotPassword"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:text="@string/login_forgot_password"
+                android:textColor="@color/blue_primary"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                app:layout_constraintTop_toBottomOf="@id/boxLoginPassword"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogin"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="24dp"
+                android:backgroundTint="@color/blue_primary"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
+                android:text="@string/login_button"
+                android:textAllCaps="false"
+                android:textColor="@color/bg_input"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:cornerRadius="10dp"
+                app:icon="@drawable/ic_person"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconTint="@color/bg_input"
+                app:layout_constraintTop_toBottomOf="@id/tvForgotPassword"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+            <LinearLayout
+                android:id="@+id/llRegisterPrompt"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="17dp"
+                android:gravity="center"
+                android:orientation="horizontal"
+                app:layout_constraintTop_toBottomOf="@id/btnLogin"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/login_no_account"
+                    android:textColor="@color/text_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+        app:fontFamily="@font/poppins" />
+
+                <TextView
+                    android:id="@+id/tvRegisterLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:text="@string/login_register_link"
+                    android:textColor="@color/blue_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+        app:fontFamily="@font/poppins" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivBottomOrnament"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginTop="24dp"
+                android:contentDescription="@string/cd_ornament"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_inspirat_flower"
+                app:layout_constraintTop_toBottomOf="@id/llRegisterPrompt"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <TextView
+                android:id="@+id/tvGuardiansMsg"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/login_guardians_msg"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp"
+                app:layout_constraintTop_toBottomOf="@id/ivBottomOrnament"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+            <TextView
+                android:id="@+id/tvFutureQuote"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/login_future_quote"
+                android:textColor="@color/text_secondary"
+                android:textSize="10sp"
+                android:textStyle="italic"
+                app:layout_constraintTop_toBottomOf="@id/tvGuardiansMsg"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+        app:fontFamily="@font/poppins" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>
