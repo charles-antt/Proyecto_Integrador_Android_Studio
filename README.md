@@ -40,7 +40,7 @@ Aplicación móvil desarrollada en **Android Studio** dedicada al aprendizaje y 
 | :--- | :--- |
 | Carlos Eduardo Antonio Alvarez - 250850 | |
 | Jesús Yahir Calderón López - 250802 | |
-| Bertha Hernández Aranda - 251113 | |
+| Bertha Hernández Aranda - 251113 |Realizo la pantalla de Inicio de Aprendiente |
 | Alma Ariadne Maldonado Eslava - 251028 | Realizo la pantalla de Iniciar Sesión y Registrarse |
 | Yair Sampayo Viveros - 250943 | Realizo la pantalla de Landing Page|
 
