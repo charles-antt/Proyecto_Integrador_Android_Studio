@@ -1,5 +1,6 @@
 package com.utxicotepec.proyecto_integrador_android_studio
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.SpannableString
@@ -107,15 +108,33 @@ class PerfilAprendienteActivity : AppCompatActivity() {
         // Cerrar sesión
         btnLogout.setOnClickListener {
             Toast.makeText(this, "Cerrando sesión...", Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
         }
 
         // Navegación inferior
+        bottomNav.selectedItemId = R.id.nav_home
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_inicio,
-                R.id.nav_explorar,
-                R.id.nav_aprendizaje,
-                R.id.nav_cursos -> true
+                R.id.nav_home -> {
+                    startActivity(Intent(this, InicioAprendienteActivity::class.java))
+                    finish()
+                    true
+                }
+                R.id.nav_explore -> {
+                    Toast.makeText(this, "Explorar", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_learning -> {
+                    Toast.makeText(this, "Aprendizaje", Toast.LENGTH_SHORT).show()
+                    true
+                }
+                R.id.nav_courses -> {
+                    Toast.makeText(this, "Cursos", Toast.LENGTH_SHORT).show()
+                    true
+                }
                 else -> false
             }
         }

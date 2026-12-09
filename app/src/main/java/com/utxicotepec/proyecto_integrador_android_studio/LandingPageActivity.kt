@@ -1,5 +1,6 @@
 package com.utxicotepec.proyecto_integrador_android_studio
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.SpannableString
 import android.text.Spanned
@@ -64,19 +65,19 @@ class LandingPageActivity : AppCompatActivity() {
 
     private fun configurarNavegacion() {
         findViewById<MaterialButton>(R.id.btnIniciarSesion).setOnClickListener {
-            Toast.makeText(this, "Abriendo Iniciar Sesión...", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         findViewById<MaterialCardView>(R.id.cardAgricultura).setOnClickListener {
-            Toast.makeText(this, "Explorando: Agricultura", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         findViewById<MaterialCardView>(R.id.cardArtesanias).setOnClickListener {
-            Toast.makeText(this, "Explorando: Artesanías", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, LoginActivity::class.java))
         }
 
         findViewById<MaterialCardView>(R.id.cardMedicina).setOnClickListener {
-            Toast.makeText(this, "Explorando: Medicina tradicional", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, LoginActivity::class.java))
         }
     }
 

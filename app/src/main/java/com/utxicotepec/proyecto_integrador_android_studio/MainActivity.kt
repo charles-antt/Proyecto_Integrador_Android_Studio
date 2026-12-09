@@ -1,5 +1,6 @@
 package com.utxicotepec.proyecto_integrador_android_studio
 
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -156,6 +157,10 @@ class MainActivity : AppCompatActivity() {
 
         btnLogout.setOnClickListener {
             Toast.makeText(this, getString(R.string.msg_logging_out), Toast.LENGTH_SHORT).show()
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            finish()
         }
 
         btnChangePhoto?.setOnClickListener {

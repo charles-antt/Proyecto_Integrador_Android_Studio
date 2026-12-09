@@ -43,7 +43,7 @@
     <string name="error_short_password">La contraseña debe tener al menos 6 caracteres</string>
     <string name="error_empty_password">Ingresa tu contraseña</string>
     <string name="error_password_mismatch">Las contraseñas no coinciden</string>
-    <string name="app_name">PantallaInspira-t</string>
+
     <string name="brand_name">inspira-T</string>
     <string name="cd_user_avatar">Avatar de usuario</string>
     <string name="cd_profile_photo">Foto de perfil</string>
@@ -55,22 +55,27 @@
     <string name="action_edit">Editar</string>
     <string name="action_save">Guardar</string>
     <string name="action_logout">Cerrar Sesión</string>
-    <string name="label_full_name">Nombre completo*</string>
-    <string name="hint_full_name">Nombre completo</string>
-    <string name="label_username">Nombre de usuario*</string>
-    <string name="hint_username">Nombre de usuario</string>
-    <string name="label_email">Correo electrónico*</string>
-    <string name="hint_email">Correo electrónico</string>
+
+    <string name="label_full_name_profile">Nombre completo*</string>
+    <string name="hint_full_name_profile">Nombre completo</string>
+    <string name="label_username_profile">Nombre de usuario*</string>
+    <string name="hint_username_profile">Nombre de usuario</string>
+    <string name="label_email_profile">Correo electrónico*</string>
+    <string name="hint_email_profile">Correo electrónico</string>
     <string name="label_phone">Número de teléfono*</string>
     <string name="hint_phone">Número de teléfono</string>
     <string name="label_biography">Bibliografía*</string>
-    <string name="hint_biography">Cuéntanos sobre ti&#8230;</string>
+    <string name="hint_biography">Cuéntanos sobre ti…</string>
     <string name="label_personal_phrase">Frase personal*</string>
-    <string name="hint_personal_phrase">Frase que representa tu esencia&#8230;</string>
+    <string name="hint_personal_phrase">Frase que representa tu esencia…</string>
+
     <string name="counter_biography_initial">0/5000</string>
     <string name="counter_phrase_initial">0/100</string>
     <string name="counter_format">%1$d/%2$d</string>
     <string name="nav_home">Inicio</string>
+    <string name="nav_explore">Explorar</string>
+    <string name="nav_learning">Aprendizaje</string>
+    <string name="nav_courses">Cursos</string>
     <string name="nav_content">Contenido</string>
     <string name="nav_notifications">Notificaciones</string>
     <string name="nav_profile">Perfil</string>

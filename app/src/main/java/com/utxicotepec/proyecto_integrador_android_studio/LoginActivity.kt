@@ -13,12 +13,15 @@ import com.utxicotepec.proyecto_integrador_android_studio.databinding.ActivityLo
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
+    private lateinit var dbHelper: UserDatabaseHelper
     private var isPasswordVisible = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        dbHelper = UserDatabaseHelper(this)
 
         setupPasswordToggle()
         setupActions()
@@ -46,12 +49,31 @@ class LoginActivity : AppCompatActivity() {
     private fun setupActions() {
         binding.btnLogin.setOnClickListener {
             if (validateLogin()) {
-                val email = binding.etLoginEmail.text.toString().trim()
-                Toast.makeText(
-                    this,
-                    getString(R.string.login_button) + ": $email",
-                    Toast.LENGTH_SHORT
-                ).show()
+                val emailOrUser = binding.etLoginEmail.text.toString().trim()
+                val password = binding.etLoginPassword.text.toString()
+
+                val user = dbHelper.authenticateUser(emailOrUser, password)
+                if (user != null) {
+                    Toast.makeText(
+                        this,
+                        "¡Bienvenido, ${user.fullName}!",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    val intent = if (user.role == "INSTRUCTOR") {
+                        Intent(this, MainActivity::class.java)
+                    } else {
+                        Intent(this, InicioAprendienteActivity::class.java)
+                    }
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Credenciales incorrectas.\nCuentas de prueba:\n- Aprendiente: aprendiente@inspirat.com / 123456\n- Instructor: instructor@inspirat.com / 123456",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
             }
         }
 
@@ -72,7 +94,7 @@ class LoginActivity : AppCompatActivity() {
         val email = binding.etLoginEmail.text.toString().trim()
         val password = binding.etLoginPassword.text.toString()
 
-        if (email.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        if (email.isEmpty()) {
             binding.etLoginEmail.error = getString(R.string.error_invalid_email)
             binding.etLoginEmail.requestFocus()
             return false

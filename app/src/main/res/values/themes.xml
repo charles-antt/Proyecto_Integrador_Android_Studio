@@ -25,11 +25,6 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">8dp</item>
     </style>
-    <!-- Estilo para redondear las fotos de las tarjetas -->
-    <style name="RoundedImage8dp" parent="">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">8dp</item>
-    </style>
 
     <style name="CircleImage">
         <item name="cornerFamily">rounded</item>
@@ -39,10 +34,5 @@
         <item name="android:fontFamily">@font/poppins_medium</item>
         <item name="fontFamily">@font/poppins_medium</item>
         <item name="android:textSize">11sp</item>
-    </style>
-
-    <style name="CircleImageStyle">
-        <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
     </style>
 </resources>

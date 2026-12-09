@@ -16,6 +16,7 @@ import com.utxicotepec.proyecto_integrador_android_studio.databinding.ActivityRe
 class RegisterActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegisterBinding
+    private lateinit var dbHelper: UserDatabaseHelper
     private var selectedRole: String = "APRENDIENTE"
     private var isPasswordVisible = false
     private var isConfirmPasswordVisible = false
@@ -24,6 +25,8 @@ class RegisterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        dbHelper = UserDatabaseHelper(this)
 
         setupRoleSelector()
         setupPasswordToggles()
@@ -119,17 +122,41 @@ class RegisterActivity : AppCompatActivity() {
     private fun setupActions() {
         binding.btnCreateAccount.setOnClickListener {
             if (validateForm()) {
-                val roleLabel = if (selectedRole == "APRENDIENTE") {
-                    getString(R.string.role_learner_title)
-                } else {
-                    getString(R.string.role_instructor_title)
+                val fullName = binding.etFullName.text.toString().trim()
+                val email = binding.etEmail.text.toString().trim()
+                val username = binding.etUsername.text.toString().trim()
+                val password = binding.etPassword.text.toString()
+
+                if (dbHelper.emailExists(email)) {
+                    binding.etEmail.error = "Este correo ya está registrado"
+                    binding.etEmail.requestFocus()
+                    return@setOnClickListener
                 }
 
-                Toast.makeText(
-                    this,
-                    "${getString(R.string.register_button)}: $roleLabel",
-                    Toast.LENGTH_SHORT
-                ).show()
+                val success = dbHelper.addUser(fullName, email, username, password, selectedRole)
+                if (success) {
+                    val roleLabel = if (selectedRole == "APRENDIENTE") {
+                        getString(R.string.role_learner_title)
+                    } else {
+                        getString(R.string.role_instructor_title)
+                    }
+
+                    Toast.makeText(
+                        this,
+                        "Cuenta creada exitosamente como $roleLabel",
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    val intent = if (selectedRole == "INSTRUCTOR") {
+                        Intent(this, MainActivity::class.java)
+                    } else {
+                        Intent(this, InicioAprendienteActivity::class.java)
+                    }
+                    startActivity(intent)
+                    finish()
+                } else {
+                    Toast.makeText(this, "Error al registrar usuario en la base de datos", Toast.LENGTH_SHORT).show()
+                }
             }
         }
 

@@ -388,6 +388,6 @@
         app:itemTextColor="#FFFFFF"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:menu="@menu/bottom_nav_menu" />
+        app:menu="@menu/bottom_nav_learner" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,29 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/nav_inicio"
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title="Inicio" />
         android:title="@string/nav_home" />
     <item
-        android:id="@+id/nav_explorar"
-        android:icon="@drawable/ic_explore"
-        android:title="Explorar" />
         android:id="@+id/nav_content"
         android:icon="@drawable/ic_content"
         android:title="@string/nav_content" />
     <item
-        android:id="@+id/nav_aprendizaje"
-        android:icon="@drawable/ic_bookmark"
-        android:title="Aprendizaje" />
         android:id="@+id/nav_notifications"
         android:icon="@drawable/ic_notifications"
         android:title="@string/nav_notifications" />
     <item
-        android:id="@+id/nav_cursos"
-        android:icon="@drawable/ic_book"
-        android:title="Cursos" />
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
         android:title="@string/nav_profile" />

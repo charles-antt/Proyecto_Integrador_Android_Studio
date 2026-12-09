@@ -17,12 +17,17 @@ Aplicación móvil desarrollada en **Android Studio** dedicada al aprendizaje y 
 - Módulo o sección de transmisiones en vivo para sesiones interactivas y charlas culturales.
 - Navegación móvil diseñada en **Android Studio** para facilitar el acceso a los contenidos.
 
-## Tecnologías y Herramientas
 
-- **IDE:** Android Studio
-- **Plataforma:** Android
+## Usuarios de Ejemplo (Cuentas de Prueba)
 
-*(Puedes actualizar esta sección con el lenguaje específico —como Kotlin o Java—, arquitectura y librerías utilizadas en el proyecto).*
+La base de datos local (`inspirat_users.db`) incluye los siguientes usuarios precargados para realizar pruebas de inicio de sesión según el rol:
+
+| Rol | Nombre Completo | Usuario | Correo Electrónico | Contraseña |
+| :--- | :--- | :--- | :--- | :--- |
+| **Aprendiente** | Juan Aprendiente | `aprendiente` | `aprendiente@inspirat.com` | `123456` |
+| **Instructor** | María Instructora | `instructor` | `instructor@inspirat.com` | `123456` |
+
+> **Nota:** El inicio de sesión acepta tanto el **correo electrónico** como el **nombre de usuario**.
 
 ## Equipo de Desarrollo
 
@@ -52,7 +57,7 @@ Aplicación móvil desarrollada en **Android Studio** dedicada al aprendizaje y 
 
 1. Clona este repositorio en tu equipo local:
    ```bash
-   git clone <URL_DEL_REPOSITORIO>
+   git clone https://github.com/charles-antt/Proyecto_Integrador_Android_Studio.git
    ```
 2. Abre el proyecto en **Android Studio**.
 3. Espera a que Gradle sincronice las dependencias del proyecto.

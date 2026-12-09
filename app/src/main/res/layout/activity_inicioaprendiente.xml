@@ -152,6 +152,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/navy_bottom_nav"
+        app:itemActiveIndicatorStyle="@null"
         app:itemIconSize="26dp"
         app:itemIconTint="@color/bottom_nav_selector"
         app:itemTextColor="@color/bottom_nav_selector"
@@ -159,6 +160,6 @@
         app:itemTextAppearanceInactive="@style/BottomNavTextStyle"
         app:labelVisibilityMode="labeled"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:menu="@menu/bottom_nav_menu" />
+        app:menu="@menu/bottom_nav_learner" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
