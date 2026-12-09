@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Top stacked line -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M8,3.5H16"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Middle stacked line -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M5.5,7H18.5"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Main video container -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.5,10.5H19.5C20.3,10.5 21,11.2 21,12V19.5C21,20.3 20.3,21 19.5,21H4.5C3.7,21 3,20.3 3,19.5V12C3,11.2 3.7,10.5 4.5,10.5Z"
+        android:strokeWidth="2"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineJoin="round" />
+    <!-- Play icon inside container -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M10.2,13.2L15.4,15.75L10.2,18.3Z" />
+</vector>

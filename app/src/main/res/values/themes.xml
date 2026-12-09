@@ -15,6 +15,16 @@
     </style>
 
     <style name="Theme.Proyecto_Integrador_Android_Studio" parent="Base.Theme.Proyecto_Integrador_Android_Studio" />
+
+    <style name="CircleImageStyle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="RoundedImage8dp" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
     <!-- Estilo para redondear las fotos de las tarjetas -->
     <style name="RoundedImage8dp" parent="">
         <item name="cornerFamily">rounded</item>
